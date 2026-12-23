@@ -73,6 +73,17 @@ export function Storefront({ plans }: StorefrontProps) {
 
       <section className="steps-section" id="how-it-works"><div className="steps-heading"><div className="eyebrow"><span className="eyebrow-line" /> SIMPLE FROM START TO LOAD</div><h2>Top up in a few easy steps.</h2></div><div className="steps-grid"><div className="step"><span className="step-icon"><Smartphone size={20} /></span><div><h3>Pick a data promo</h3><p>Choose the bundle that suits your day.</p></div></div><div className="step"><span className="step-icon"><ShieldCheck size={20} /></span><div><h3>Pay securely</h3><p>Complete payment only on an official GCash checkout.</p></div></div><div className="step"><span className="step-icon"><Signal size={20} /></span><div><h3>Get connected</h3><p>Follow the provider&apos;s confirmation for your load.</p></div></div></div></section>
 
+      <section className="payment-section" id="payment" aria-labelledby="payment-title">
+        <div className="payment-card">
+          <span className="payment-icon" aria-hidden="true"><ShieldCheck size={22} /></span>
+          <div>
+            <div className="eyebrow"><span className="eyebrow-line" /> PAYMENT INFORMATION</div>
+            <h2 id="payment-title">Safe Payments with GCash</h2>
+            <p>Checkout happens only through official GCash flows. We never ask for your GCash PIN or OTP on this site.</p>
+          </div>
+        </div>
+      </section>
+
       <footer className="site-footer" id="help"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Signal size={16} strokeWidth={2.5} /></span><span>data<span className="brand-light">globe</span></span></a><p>Independent prepaid top-up storefront. Not affiliated with Globe Telecom or GCash.</p><span className="footer-safety"><ShieldCheck size={15} /> We never ask for your GCash PIN or OTP.</span></footer>
 
       {checkoutOpen && selected && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCheckoutOpen(false) }}>
