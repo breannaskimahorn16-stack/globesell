@@ -31,7 +31,7 @@ export function Storefront({ plans }: StorefrontProps) {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <div className="announcement"><span className="announcement-dot" /> 25% OFF ALL PACKAGES <span className="announcement-divider">·</span> PHILIPPINES</div>
+      <div className="announcement" role="status"><span className="announcement-dot" /> Safe Payments with GCash <span className="announcement-divider">·</span> 25% OFF ALL PACKAGES</div>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Data Globe home"><span className="brand-mark"><Signal size={18} strokeWidth={2.5} /></span><span>data<span className="brand-light">globe</span></span></a>
         <nav aria-label="Main navigation"><a href="#promos">Data promos</a><a href="#how-it-works">How it works</a></nav>
@@ -44,7 +44,7 @@ export function Storefront({ plans }: StorefrontProps) {
           <h1>More data.<br /><span>Less gastos.</span></h1>
           <p className="hero-lede">Your favorite prepaid bundles, with 25% off every package. Choose the data that fits your day.</p>
           <a className="hero-cta" href="#promos">Shop all promos <ArrowRight size={17} /></a>
-          <div className="trust-row"><span><Check size={15} /> 19 prepaid offers</span><span><ShieldCheck size={15} /> Safe Payments with GCash</span></div>
+          <div className="trust-row"><span><Check size={15} /> 19 prepaid offers</span><span><ShieldCheck size={15} /> Official GCash checkout</span></div>
         </div>
         <div className="hero-art" aria-label="Illustration of a mobile phone with a strong signal">
           <div className="signal-ring ring-one" /><div className="signal-ring ring-two" />
