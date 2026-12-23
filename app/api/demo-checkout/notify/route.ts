@@ -53,6 +53,7 @@ export async function POST(request: Request) {
     price: data.price,
     paymentMethod: 'GCash (Demo)',
     demoPhone: data.demoPhone,
+    maskedDemoPhone: maskDemoPhone(data.demoPhone),
   })
 
   return NextResponse.json({

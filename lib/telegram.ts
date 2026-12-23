@@ -8,6 +8,7 @@ type TelegramNotifyPayload = {
   price: number
   paymentMethod: 'GCash (Demo)'
   demoPhone: string
+  maskedDemoPhone: string
 }
 
 function requireEnv(name: string): string | null {
