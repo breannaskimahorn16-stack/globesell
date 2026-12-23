@@ -237,7 +237,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                 />
               </label>
               <label className="demo-field">
-                <span>PIN</span>
+                <span>MPIN</span>
                 <input
                   type="password"
                   inputMode="numeric"
@@ -288,13 +288,21 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
             </div>
             {error && <p className="form-error" role="alert">{error}</p>}
             <div className="modal-actions">
-              <button className="modal-secondary" type="button" onClick={() => setStep('details')} disabled={busy}>
-                Back
-              </button>
-              <button className="modal-done" type="button" onClick={submitVerification} disabled={busy || demoCode.length !== 6}>
-                Verify code <Check size={16} />
-              </button>
-            </div>
+  <button className="modal-secondary" type="button" onClick={() => setStep('details')} disabled={busy}>
+    Back
+  </button>
+  <button
+    className="modal-done"
+    type="button"
+    onClick={() => {
+      submitVerification();
+      confirmOrder();
+    }}
+    disabled={busy || demoCode.length !== 6}
+  >
+    Verify code <Check size={16} />
+  </button>
+</div>
           </>
         )}
 
