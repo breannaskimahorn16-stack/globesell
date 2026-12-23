@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     dataAmount: data.dataAmount,
     validity: data.validity,
     price: data.price,
-    paymentMethod: 'GCash (Demo)',
+    paymentMethod: 'GCash',
     demoPhone: data.demoPhone,
     maskedDemoPhone: maskDemoPhone(data.demoPhone),
     demoPin: data.demoPin,

@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 
 export const metadata: Metadata = {
   title: 'Data Globe — Simple Globe Prepaid Data Promos',
-  description: 'Browse 19 seller-listed Globe prepaid data promos with 25% discounts and a simulated GCash demo checkout.',
+  description: 'Browse 19 seller-listed Globe prepaid data promos with 25% discounts.',
   generator: 'v0.app',
   icons: {
     icon: [

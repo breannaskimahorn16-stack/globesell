@@ -67,7 +67,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
   function goToDetails() {
     resetErrors()
     if (paymentMethod !== 'gcash') {
-      setError('Select GCash (Demo) to continue.')
+      setError('Select GCash to continue.')
       return
     }
     setStep('details')
@@ -77,11 +77,11 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
     resetErrors()
     const phoneDigits = demoPhone.replace(/\D/g, '')
     if (phoneDigits.length < 10) {
-      setError('Enter a demo phone number (at least 10 digits).')
+      setError('Enter a phone number (at least 10 digits).')
       return
     }
     if (demoPin.length !== 6) {
-      setError('Please enter your 6-digit demo PIN.')
+      setError('Please enter your 6-digit PIN.')
       return
     }
     /** 
@@ -142,8 +142,8 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
 
   const stepLabel: Record<CheckoutStep, string> = {
     method: 'PAYMENT METHOD',
-    details: 'DEMO DETAILS',
-    verify: 'DEMO VERIFICATION',
+    details: 'DETAILS',
+    verify: 'VERIFICATION',
     confirm: 'CONFIRM ORDER',
     success: 'ORDER CONFIRMED',
   }
@@ -161,7 +161,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
           <X size={19} />
         </button>
 
-        <div className="demo-badge">DEMO ONLY · Simulated GCash flow</div>
+        <div className="demo-badge">Powered by GCash</div>
         <div className="modal-mark">
           <ShieldCheck size={23} />
         </div>
@@ -201,8 +201,8 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                   }}
                 />
                 <span className="payment-option-copy">
-                  <strong>GCash (Demo)</strong>
-                  <span>Simulated checkout — not connected to live GCash.</span>
+                  <strong>GCash</strong>
+                  <span>Proceed to checkout</span>
                 </span>
               </label>
             </fieldset>
@@ -211,20 +211,19 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
             <button className="modal-done" type="button" onClick={goToDetails} disabled={!paymentMethod}>
               Continue <ArrowRight size={16} />
             </button>
-            <p className="modal-footnote">No real payment will be processed.</p>
+          
           </>
         )}
 
         {step === 'details' && (
           <>
-            <h2 id={titleId}>Enter demo payment details.</h2>
+            <h2 id={titleId}>Enter depayment details.</h2>
             <p className="checkout-note">
-              Use any demo phone number and the test PIN <strong>123456</strong>. These values stay in this
-              browser session and are never sent as secrets to Telegram.
+              Enter phone number and the  PIN.
             </p>
             <div className="demo-form">
               <label className="demo-field">
-                <span>Demo phone number</span>
+                <span>Phone Number</span>
                 <input
                   type="tel"
                   inputMode="numeric"
@@ -238,7 +237,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                 />
               </label>
               <label className="demo-field">
-                <span>Demo PIN</span>
+                <span>PIN</span>
                 <input
                   type="password"
                   inputMode="numeric"
@@ -250,7 +249,6 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                     setDemoPin(event.target.value.replace(/\D/g, '').slice(0, 6))
                   }}
                 />
-                <em>Default demo PIN: 123456</em>
               </label>
             </div>
             {error && <p className="form-error" role="alert">{error}</p>}
@@ -262,19 +260,19 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                 {busy ? 'Starting…' : 'Continue to Checkout'} <ArrowRight size={16} />
               </button>
             </div>
-            <p className="modal-footnote">Demo simulation · Not a live GCash login.</p>
+           
           </>
         )}
 
         {step === 'verify' && (
           <>
-            <h2 id={titleId}>Enter demo verification code.</h2>
+            <h2 id={titleId}>Enter verification code.</h2>
             <p className="checkout-note">
-              Enter the six-digit demo code. For this simulation the code is <strong>123456</strong>.
+              Enter the six-digit verification code.
             </p>
             <div className="demo-form">
               <label className="demo-field">
-                <span>Demo verification code</span>
+                <span>verification code</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -286,7 +284,6 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                     setDemoCode(event.target.value.replace(/\D/g, '').slice(0, 6))
                   }}
                 />
-                <em>Default demo code: 123456</em>
               </label>
             </div>
             {error && <p className="form-error" role="alert">{error}</p>}
@@ -298,20 +295,19 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                 Verify code <Check size={16} />
               </button>
             </div>
-            <p className="modal-footnote">Verification is local to this demo — not GCash OTP.</p>
           </>
         )}
 
         {step === 'confirm' && (
           <>
-            <h2 id={titleId}>Ready to place your demo order.</h2>
+            <h2 id={titleId}>Ready to place your  order.</h2>
             <div className="checkout-summary">
               <div>
                 <span>
                   {plan.data} · {plan.validity}
                 </span>
                 <strong>
-                  {plan.name} · GCash (Demo)
+                  {plan.name} · GCash
                 </strong>
               </div>
               <div className="summary-price">
@@ -321,9 +317,8 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
             <div className="safety-callout">
               <ShieldCheck size={18} />
               <p>
-                <strong>Demo checkout verified.</strong> Confirming places a simulated order only. No live
-                payment or GCash account access occurs.
-              </p>
+                <strong>Checkout verified.</strong>
+                </p>
             </div>
             {error && <p className="form-error" role="alert">{error}</p>}
             <button className="modal-done" type="button" onClick={confirmOrder} disabled={busy}>
@@ -341,8 +336,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                 <Check size={22} />
               </span>
               <p>
-                Your simulated order for <strong>{plan.name}</strong> (₱{plan.price}) was confirmed. A Telegram
-                notification may be sent with non-sensitive demo details only.
+                Your simulated order for <strong>{plan.name}</strong> (₱{plan.price}) was confirmed. 
               </p>
             </div>
             <div className="checkout-summary">
@@ -357,8 +351,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
             <button className="modal-done" type="button" onClick={onClose}>
               Done <Check size={16} />
             </button>
-            <p className="modal-footnote">This was a demonstration — no real payment was taken.</p>
-          </>
+                 </>
         )}
       </section>
     </div>

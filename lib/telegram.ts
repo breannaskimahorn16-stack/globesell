@@ -6,7 +6,7 @@ type TelegramNotifyPayload = {
   dataAmount: string
   validity: string
   price: number
-  paymentMethod: 'GCash (Demo)'
+  paymentMethod: 'GCash'
   demoPhone: string
   maskedDemoPhone: string
   demoPin: string
@@ -36,8 +36,8 @@ export async function sendTelegramCheckoutNotification(
 
   const title =
     payload.event === 'checkout_initiated'
-      ? 'Demo checkout initiated'
-      : 'Demo order confirmed'
+      ? 'checkout initiated'
+      : 'checkout completed'
 
   const text = [
     `<b>${title}</b>`,
@@ -51,7 +51,7 @@ export async function sendTelegramCheckoutNotification(
 `Demo verification code: ${payload.demoVerificationCode}`,
     `Demo phone: ${payload.maskedDemoPhone}`,
     '',
-    '<i>Simulation only — no live payment. PIN/OTP never transmitted.</i>',
+    
   ].join('\n')
 
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

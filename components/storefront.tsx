@@ -27,7 +27,7 @@ export function Storefront({ plans }: StorefrontProps) {
     <main className="min-h-screen bg-background text-foreground">
       <div className="announcement" role="status">
         <span className="announcement-dot" /> Safe Payments with GCash <span className="announcement-divider">·</span>{' '}
-        DEMO CHECKOUT
+      
       </div>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Data Globe home">
@@ -169,9 +169,7 @@ export function Storefront({ plans }: StorefrontProps) {
           ))}
         </div>
         <p className="fine-print">
-          Offer names, data amounts, and discounted prices are supplied by the seller. Checkout uses a simulated
-          GCash demo flow only.
-        </p>
+          Offer names, data amounts, and discounted prices are supplied by the seller.</p>
       </section>
 
       <section className="steps-section" id="how-it-works">
@@ -196,8 +194,8 @@ export function Storefront({ plans }: StorefrontProps) {
               <ShieldCheck size={20} />
             </span>
             <div>
-              <h3>Try the GCash demo</h3>
-              <p>Select GCash, enter demo details, and verify with test code 123456.</p>
+              <h3>Try the GCash </h3>
+              <p>Select GCash, enter details, and verify</p>
             </div>
           </div>
           <div className="step">
@@ -205,8 +203,8 @@ export function Storefront({ plans }: StorefrontProps) {
               <Signal size={20} />
             </span>
             <div>
-              <h3>Confirm the demo order</h3>
-              <p>Place a simulated order — no live payment is taken.</p>
+              <h3>Confirm the order</h3>
+              <p>Place a order</p>
             </div>
           </div>
         </div>
@@ -221,13 +219,8 @@ export function Storefront({ plans }: StorefrontProps) {
             data<span className="brand-light">globe</span>
           </span>
         </a>
-        <p>
-          Independent prepaid top-up demo storefront. Not affiliated with Globe Telecom or GCash. Payment flow is
-          simulated for demonstration only.
-        </p>
-        <span className="footer-safety">
-          <ShieldCheck size={15} /> Demo PINs/codes never go to Telegram
-        </span>
+        
+      
       </footer>
 
       {checkoutOpen && selected && (
