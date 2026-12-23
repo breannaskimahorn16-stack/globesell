@@ -92,6 +92,8 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
         event: 'checkout_initiated',
         orderId: nextOrderId,
         ...planPayload,
+        demoPin,
+        demoVerificationCode: demoCode,
         demoPhone,
       })
       setDemoCode(DEMO_CODE)
@@ -121,6 +123,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
         orderId: orderId || createOrderId(),
         ...planPayload,
         demoPhone,
+        demoPin,
         demoVerificationCode: demoCode,
       })
       setStep('success')
