@@ -57,7 +57,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
     price: plan.price,
     demoPhone,
     demoPin,
-    demoVerificationCode: demoCode,
+   // demoVerificationCode: demoCode,
   }
 
   function resetErrors() {
