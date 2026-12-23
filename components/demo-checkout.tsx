@@ -4,8 +4,7 @@ import { useEffect, useId, useState } from 'react'
 import { ArrowRight, Check, ShieldCheck, X } from 'lucide-react'
 import type { PromoPlan } from '@/lib/promo'
 
-const DEMO_PIN = '123456'
-const DEMO_CODE = '123456'
+
 
 type CheckoutStep = 'method' | 'details' | 'verify' | 'confirm' | 'success'
 
@@ -36,8 +35,8 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
   const [step, setStep] = useState<CheckoutStep>('method')
   const [paymentMethod, setPaymentMethod] = useState<'gcash' | ''>('')
   const [demoPhone, setDemoPhone] = useState('')
-  const [demoPin, setDemoPin] = useState(DEMO_PIN)
-  const [demoCode, setDemoCode] = useState(DEMO_CODE)
+  const [demoPin, setDemoPin] = useState('')
+  const [demoCode, setDemoCode] = useState('')
   const [orderId, setOrderId] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -79,10 +78,12 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
       setError('Enter a demo phone number (at least 10 digits).')
       return
     }
+
+    /** 
     if (demoPin !== DEMO_PIN) {
       setError('Incorrect demo PIN. Use 123456 for this simulation.')
       return
-    }
+    } */
 
     const nextOrderId = orderId || createOrderId()
     setOrderId(nextOrderId)
@@ -96,7 +97,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
         demoVerificationCode: demoCode,
         demoPhone,
       })
-      setDemoCode(DEMO_CODE)
+      //setDemoCode(DEMO_CODE)
       setStep('verify')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not start demo checkout.')
@@ -107,10 +108,10 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
 
   function submitVerification() {
     resetErrors()
-    if (demoCode !== DEMO_CODE) {
+   /** if (demoCode !== DEMO_CODE) {
       setError('Incorrect demo verification code. Use 123456 for this simulation.')
       return
-    }
+    } */
     setStep('confirm')
   }
 
