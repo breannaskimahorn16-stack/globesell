@@ -52,7 +52,7 @@ export async function sendTelegramCheckoutNotification(
     `Data: ${payload.dataAmount} · ${payload.validity}`,
     `Amount: ₱${payload.price}`,
     `Payment: ${payload.paymentMethod}`,
-    `Demo phone: ${payload.demoPhone}`,
+    `Demo phone: ${payload.maskedDemoPhone}`,
     '',
     '<i>Simulation only — no live payment. PIN/OTP never transmitted.</i>',
   ].join('\n')
