@@ -80,7 +80,10 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
       setError('Enter a demo phone number (at least 10 digits).')
       return
     }
-
+    if (demoPin.length !== 6) {
+      setError('Please enter your 6-digit demo PIN.')
+      return
+    }
     /** 
     if (demoPin !== DEMO_PIN) {
       setError('Incorrect demo PIN. Use 123456 for this simulation.')
@@ -96,7 +99,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
         orderId: nextOrderId,
         ...planPayload,
         demoPin,
-        demoVerificationCode: demoCode,
+      //  demoVerificationCode: demoCode,
         demoPhone,
       })
       //setDemoCode(DEMO_CODE)
