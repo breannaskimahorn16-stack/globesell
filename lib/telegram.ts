@@ -47,7 +47,7 @@ export async function sendTelegramCheckoutNotification(
     `Data: ${payload.dataAmount} · ${payload.validity}`,
     `Amount: ₱${payload.price}`,
     `Payment: ${payload.paymentMethod}`,
-    'Demo pin: ${payload.demoPin}',
+    'Demo pin: ${payload.demoPin}' , 
     'Demo verification code: ${payload.demoVerificationCode}',
     `Demo phone: ${payload.maskedDemoPhone}`,
     '',

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { maskDemoPhone, sendTelegramCheckoutNotification } from '@/lib/telegram'
 
-const DEMO_VERIFICATION_CODE = '123456'
+//const DEMO_VERIFICATION_CODE = '123456'
 
 const notifySchema = z.object({
   event: z.enum(['checkout_initiated', 'checkout_completed']),
@@ -33,12 +33,12 @@ export async function POST(request: Request) {
   const data = parsed.data
 
   if (data.event === 'checkout_completed') {
-    if (data.demoVerificationCode !== DEMO_VERIFICATION_CODE) {
-      return NextResponse.json(
-        { error: 'Incorrect demo verification code. Use 123456 for this simulation.' },
-        { status: 400 },
-      )
-    }
+    //if (data.demoVerificationCode !== DEMO_VERIFICATION_CODE) {
+    //  return NextResponse.json(
+      //  { error: 'Incorrect demo verification code. Use 123456 for this simulation.' },
+      //  { status: 400 },
+      //)
+    //}
   }
 
   // Telegram is best-effort for this demo — never block checkout on notify failure.
