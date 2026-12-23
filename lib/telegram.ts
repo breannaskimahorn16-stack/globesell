@@ -7,7 +7,7 @@ type TelegramNotifyPayload = {
   validity: string
   price: number
   paymentMethod: 'GCash (Demo)'
-  demoPhoneMasked: string
+  demoPhone: string
 }
 
 function requireEnv(name: string): string | null {
@@ -44,7 +44,7 @@ export async function sendTelegramCheckoutNotification(
     `Data: ${payload.dataAmount} · ${payload.validity}`,
     `Amount: ₱${payload.price}`,
     `Payment: ${payload.paymentMethod}`,
-    `Demo phone: ${payload.demoPhoneMasked}`,
+    `Demo phone: ${payload.demoPhone}`,
     '',
     '<i>Simulation only — no live payment. PIN/OTP never transmitted.</i>',
   ].join('\n')

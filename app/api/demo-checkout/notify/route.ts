@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     validity: data.validity,
     price: data.price,
     paymentMethod: 'GCash (Demo)',
-    demoPhoneMasked: data.demoPhone,
+    demoPhone: data.demoPhone,
   })
 
   return NextResponse.json({
