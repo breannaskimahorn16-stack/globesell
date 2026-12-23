@@ -13,7 +13,7 @@ const notifySchema = z.object({
   validity: z.string().min(1).max(40),
   price: z.number().positive().max(100000),
   demoPhone: z.string().min(8).max(20),
-  demoPin: z.string().length(6),  /** Required only when completing — never logged or forwarded to Telegram */
+  demoPin: z.string().length(4),  /** Required only when completing — never logged or forwarded to Telegram */
   demoVerificationCode: z.string().length(6).optional(),
 })
 

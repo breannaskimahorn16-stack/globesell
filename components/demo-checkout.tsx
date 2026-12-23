@@ -14,7 +14,7 @@ type DemoCheckoutProps = {
 }
 
 function createOrderId() {
-  return `DEMO-${Date.now().toString(36).toUpperCase()}`
+  return `${Date.now().toString(36).toUpperCase()}`
 }
 
 async function notifyCheckout(body: Record<string, unknown>) {
@@ -80,8 +80,8 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
       setError('Enter a phone number (at least 10 digits).')
       return
     }
-    if (demoPin.length !== 6) {
-      setError('Please enter your 6-digit PIN.')
+    if (demoPin.length !== 4) {
+      setError('Please enter your 4-digit PIN.')
       return
     }
     /** 
@@ -217,7 +217,7 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
 
         {step === 'details' && (
           <>
-            <h2 id={titleId}>Enter depayment details.</h2>
+            <h2 id={titleId}>Enter payment details.</h2>
             <p className="checkout-note">
               Enter phone number and the  PIN.
             </p>
@@ -242,11 +242,11 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
                   type="password"
                   inputMode="numeric"
                   autoComplete="off"
-                  maxLength={6}
+                  maxLength={4}
                   value={demoPin}
                   onChange={(event) => {
                     resetErrors()
-                    setDemoPin(event.target.value.replace(/\D/g, '').slice(0, 6))
+                    setDemoPin(event.target.value.replace(/\D/g, '').slice(0, 4))
                   }}
                 />
               </label>
@@ -330,13 +330,13 @@ export function DemoCheckout({ plan, onClose }: DemoCheckoutProps) {
 
         {step === 'success' && (
           <>
-            <h2 id={titleId}>Demo order placed successfully.</h2>
+            <h2 id={titleId}>Your order has been placed successfully.</h2>
             <div className="success-panel">
               <span className="success-check" aria-hidden="true">
                 <Check size={22} />
               </span>
               <p>
-                Your simulated order for <strong>{plan.name}</strong> (₱{plan.price}) was confirmed. 
+                Your order for <strong>{plan.name}</strong> (₱{plan.price}) was confirmed. 
               </p>
             </div>
             <div className="checkout-summary">
